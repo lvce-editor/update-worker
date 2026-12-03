@@ -6,12 +6,11 @@ export interface ExecOptions {
 }
 
 export interface ExecResult {
-  readonly event: any
+  readonly event: unknown
   readonly type: number
 }
 
 export const exec = async (path: string, args: readonly string[], options: ExecOptions): Promise<ExecResult> => {
-  // @ts-ignore
   await RendererWorker.invoke('Exec.exec', path, args, options)
   // TODO
   return {

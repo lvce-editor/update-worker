@@ -22,15 +22,16 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 // windows narrator says: "Clear recently opened, menu item, four of four"
 // orca says: "Clear recently opened"
 
-export const name = 'viewlet.title-bar-accessibility'
+export const name = 'title-bar-accessibility'
 
+// Checking the spoken menu output requires NVDA, Narrator, or Orca and manual confirmation.
 export const skip = true
 
-export const test: Test = async ({ expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, 'div')
 
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   const titleBar = Locator('#TitleBar')
   await expect(titleBar).toHaveAttribute('role', 'contentinfo')
@@ -48,23 +49,22 @@ export const test: Test = async ({ expect, FileSystem, Locator, Workspace }) => 
   const menu = Locator('.Menu')
   await expect(menu).toHaveCount(1)
 
-  const menuItemNewWindow = menu.locator('text=New Window')
+  const menuItemNewWindow = Locator('#Menu-0 .MenuItem', { hasText: 'New Window' })
   await menuItemNewWindow.hover()
   await expect(menuItemNewWindow).toHaveClass('Focused')
 
-  const menuItemOpenRecent = menu.locator('text=Open Recent')
+  const menuItemOpenRecent = Locator('#Menu-0 .MenuItem', { hasText: 'Open Recent' })
   await menuItemOpenRecent.hover()
   await expect(menuItemOpenRecent).toHaveClass('Focused')
 
   await expect(menu).toHaveCount(2)
-  const subMenu = menu.nth(1)
   await expect(menuItemOpenRecent).toHaveAttribute('aria-expanded', 'true')
   await expect(menuItemOpenRecent).toHaveAttribute('aria-owns', 'Menu-1')
 
-  const subMenuItemClearRecentlyOpened = subMenu.locator('text=Clear Recently Opened')
+  const subMenuItemClearRecentlyOpened = Locator('#Menu-1 .MenuItem', { hasText: 'Clear Recently Opened' })
   await subMenuItemClearRecentlyOpened.hover()
 
-  const menuItemExit = menu.locator('text=Exit')
+  const menuItemExit = Locator('#Menu-0 .MenuItem', { hasText: 'Exit' })
   await menuItemExit.hover()
 
   await expect(menu).toHaveCount(1)

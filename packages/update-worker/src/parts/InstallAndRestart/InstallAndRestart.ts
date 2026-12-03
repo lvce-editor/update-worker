@@ -11,7 +11,7 @@ export const installAndRestart = async (downloadPath: string): Promise<void> => 
       stdio: 'inherit',
     })
     if (type === FirstNodeWorkerEventType.Error) {
-      throw new Error(`Child process error: ${event}`)
+      throw new Error(`Child process error: ${String(event)}`)
     }
   } catch (error) {
     throw new VError(error, `Failed to install NSIS update`)

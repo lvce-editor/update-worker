@@ -16,7 +16,7 @@ import { isOnline } from '../IsOnline/IsOnline.ts'
 import { shouldUpdate } from '../ShouldUpdate/ShouldUpdate.ts'
 
 export interface UpdateResult {
-  readonly error: any
+  readonly error: string | undefined
   readonly updated: boolean
 }
 
@@ -41,7 +41,6 @@ export const doCheckForUpdates = async (
         updated: false,
       }
     }
-    // @ts-ignore
     const platform = await RendererWorker.invoke('AutoUpdater.getPlatform')
     if (platform === 'darwin') {
       return await installMacUpdate(info.version)
@@ -56,7 +55,6 @@ export const doCheckForUpdates = async (
     }
     const downloadUrl = getUpdateUrl(repository, fileNameTemplate, info.version)
 
-    // @ts-ignore
     await RendererWorker.invoke('Layout.setUpdateState', {
       progress: 0,
       state: UpdateState.DownloadingUpdate,
@@ -64,7 +62,6 @@ export const doCheckForUpdates = async (
     if (!(await isCached(downloadUrl, cache))) {
       await downloadUpdateToCache(downloadUrl, cache)
     }
-    // @ts-ignore
     await RendererWorker.invoke('Layout.setUpdateState', {
       progress: 1,
       state: UpdateState.DownloadedUpdate,
