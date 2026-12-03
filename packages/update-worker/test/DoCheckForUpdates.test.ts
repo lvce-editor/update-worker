@@ -4,8 +4,7 @@ import { doCheckForUpdates } from '../src/parts/DoCheckForUpdates/DoCheckForUpda
 
 afterEach(() => {
   jest.restoreAllMocks()
-  // @ts-ignore
-  delete navigator.onLine
+  delete (navigator as { onLine?: boolean }).onLine
 })
 
 test('Windows keeps the existing update confirmation flow', async () => {

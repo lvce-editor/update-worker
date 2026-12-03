@@ -7,8 +7,7 @@ import { getCache } from '../src/parts/GetCache/GetCache.ts'
 
 afterEach(() => {
   jest.restoreAllMocks()
-  // @ts-ignore
-  delete navigator.storageBuckets
+  delete (navigator as { storageBuckets?: unknown }).storageBuckets
 })
 
 test('cache worker stores and restores binary update responses in the configured bucket', async () => {
@@ -79,8 +78,7 @@ test('cache worker write errors remain visible to PutInCache handling', async ()
 })
 
 test('unsupported storage buckets retain the no-op cache behavior', async () => {
-  // @ts-ignore
-  delete navigator.storageBuckets
+  delete (navigator as { storageBuckets?: unknown }).storageBuckets
   const cache = await getCache('update-bucket-unsupported-test', 'update-cache-unsupported-test')
 
   await expect(cache.match('/update.bin')).resolves.toBeUndefined()

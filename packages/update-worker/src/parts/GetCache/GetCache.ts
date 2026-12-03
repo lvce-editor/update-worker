@@ -34,8 +34,7 @@ const noopCache: ICache = {
 }
 
 const supportsStorageBuckets = (): boolean => {
-  // @ts-ignore
-  return Boolean(navigator.storageBuckets)
+  return 'storageBuckets' in navigator && Boolean(navigator.storageBuckets)
 }
 
 const getRequestUrl = (request: RequestInfo | URL): string => {

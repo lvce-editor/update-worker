@@ -12,6 +12,5 @@ export const downloadToDisk = async (diskPath: string, response: Response): Prom
   const parentPath = getParentPath(diskPath)
   await RendererWorker.invoke('FileSystem.mkdir', parentPath)
   const blob = await response.blob()
-  // @ts-ignore
   await RendererWorker.invoke('FileSystem.writeBlob', diskPath, blob)
 }

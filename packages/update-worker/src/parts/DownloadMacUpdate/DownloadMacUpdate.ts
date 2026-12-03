@@ -42,10 +42,12 @@ export const downloadMacUpdate = async (
   let lastProgressAt = 0
   const reportProgress = (receivedBytes: number): void => {
     const now = Date.now()
-    if (receivedBytes === 0 || receivedBytes >= asset.size || now - lastProgressAt >= 100) {
-      lastProgressAt = now
-      onProgress?.(receivedBytes, asset.size)
+    if (!(receivedBytes === 0 || receivedBytes >= asset.size || now - lastProgressAt >= 100)) {
+      return
     }
+
+    lastProgressAt = now
+    onProgress?.(receivedBytes, asset.size)
   }
   reportProgress(0)
   try {
