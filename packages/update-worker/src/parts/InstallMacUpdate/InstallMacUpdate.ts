@@ -13,7 +13,7 @@ export const installMacUpdate = async (version: string, download: typeof downloa
   }
   await RendererWorker.invoke('Notification.create', 'info', `Preparing update ${version}...`)
   const arch = await RendererWorker.invoke('Process.getArch')
-  const showProgress = (await RendererWorker.invoke('Preferences.get', 'update.showProgress')) !== false
+  const showProgress = (await RendererWorker.getPreference('update.showProgress')) !== false
   const sendProgress = async (progress: number | null | undefined): Promise<void> => {
     try {
       await RendererWorker.invoke('Layout.setUpdateProgress', progress)
