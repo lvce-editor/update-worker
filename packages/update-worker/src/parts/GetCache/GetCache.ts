@@ -26,6 +26,8 @@ interface StorageBucketOptions {
 
 const cachedCaches: Record<string, Promise<ICache>> = Object.create(null)
 
+const CacheKeySeparator = '\u{0}'
+
 const noopCache: ICache = {
   async match() {
     return undefined
@@ -90,7 +92,7 @@ const getCacheInternal = async (bucketName: string, cacheName: string): Promise<
 }
 
 export const getCache = (bucketName: string, cacheName: string): Promise<ICache> => {
-  const cacheKey = `${bucketName}\u{0}${cacheName}`
+  const cacheKey = `${bucketName}${CacheKeySeparator}${cacheName}`
   if (!(cacheKey in cachedCaches)) {
     cachedCaches[cacheKey] = getCacheInternal(bucketName, cacheName)
   }
