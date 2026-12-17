@@ -27,11 +27,12 @@ export const name = 'title-bar-accessibility'
 // Checking the spoken menu output requires NVDA, Narrator, or Orca and manual confirmation.
 export const skip = true
 
-export const test: Test = async ({ expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, 'div')
 
-  await Workspace.setUri(tmpDir)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', tmpDir)
 
   const titleBar = Locator('#TitleBar')
   await expect(titleBar).toHaveAttribute('role', 'contentinfo')
