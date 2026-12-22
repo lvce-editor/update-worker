@@ -22,8 +22,8 @@ test('an older override discovers the latest release even when the installed ver
     'Process.getVersion': () => '0.115.15',
   })
 
-  await expect(getLatestVersion('lvce-editor/lvce-editor')).resolves.toEqual({ version: '0.115.15' })
-  expect(rpc.invocations).toEqual([['Preferences.get', 'update.emulateCurrentVersion']])
+  await expect(getLatestVersion('lvce-editor/lvce-editor')).resolves.toStrictEqual({ version: '0.115.15' })
+  expect(rpc.invocations).toStrictEqual([['Preferences.get', 'update.emulateCurrentVersion']])
   expect(fetch).toHaveBeenCalledWith('https://github.com/lvce-editor/lvce-editor/releases/latest', { method: 'HEAD' })
 })
 
@@ -37,7 +37,7 @@ test.each([undefined, null, '', 123, 'invalid', '0.115', '0.115.14-extra', ' 0.1
     })
 
     await expect(getLatestVersion('lvce-editor/lvce-editor')).resolves.toBeUndefined()
-    expect(rpc.invocations).toEqual([['Preferences.get', 'update.emulateCurrentVersion'], ['Process.getVersion']])
+    expect(rpc.invocations).toStrictEqual([['Preferences.get', 'update.emulateCurrentVersion'], ['Process.getVersion']])
   },
 )
 
@@ -48,7 +48,7 @@ test('an unset override still detects updates for an older installed version', a
     'Process.getVersion': () => '0.115.9',
   })
 
-  await expect(getLatestVersion('lvce-editor/lvce-editor')).resolves.toEqual({ version: '0.115.15' })
+  await expect(getLatestVersion('lvce-editor/lvce-editor')).resolves.toStrictEqual({ version: '0.115.15' })
   expect(rpc.invocations).toContainEqual(['Process.getVersion'])
 })
 

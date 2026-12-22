@@ -16,7 +16,7 @@ test('Windows keeps the existing update confirmation flow', async () => {
   })
   using dialog = DialogWorker.registerMockRpc({ 'ConfirmPrompt.prompt': () => false })
 
-  await expect(doCheckForUpdates('', 'lvce-editor/lvce-editor', 'Lvce-Setup-v${version}-x64.exe', 'test', 'test')).resolves.toEqual({
+  await expect(doCheckForUpdates('', 'lvce-editor/lvce-editor', 'Lvce-Setup-v${version}-x64.exe', 'test', 'test')).resolves.toStrictEqual({
     error: undefined,
     updated: false,
   })

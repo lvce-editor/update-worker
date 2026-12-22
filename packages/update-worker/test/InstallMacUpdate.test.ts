@@ -33,8 +33,8 @@ test('downloads and stages before offering restart', async () => {
       return true
     },
   })
-  await expect(installMacUpdate('0.115.15', downloadMacUpdate)).resolves.toEqual({ error: undefined, updated: true })
-  expect(events).toEqual(['Install Update', 'download', 'stage', 'Restart', 'restart'])
+  await expect(installMacUpdate('0.115.15', downloadMacUpdate)).resolves.toStrictEqual({ error: undefined, updated: true })
+  expect(events).toStrictEqual(['Install Update', 'download', 'stage', 'Restart', 'restart'])
   expect(downloadMacUpdate).toHaveBeenCalledWith('0.115.15', 'arm64', expect.any(Function))
   expect(renderer.invocations).toContainEqual(['AutoUpdater.stageMacUpdate', 'file:///cache/update.dmg', '0.115.15'])
   expect(renderer.invocations).toContainEqual(['Layout.setUpdateProgress', 0])
@@ -45,9 +45,9 @@ test('downloads and stages before offering restart', async () => {
 test('cancelling installation does not download or invoke the native helper', async () => {
   using renderer = RendererWorker.registerMockRpc({})
   using dialog = DialogWorker.registerMockRpc({ 'ConfirmPrompt.prompt': () => false })
-  await expect(installMacUpdate('0.115.15', downloadMacUpdate)).resolves.toEqual({ error: undefined, updated: false })
+  await expect(installMacUpdate('0.115.15', downloadMacUpdate)).resolves.toStrictEqual({ error: undefined, updated: false })
   expect(downloadMacUpdate).not.toHaveBeenCalled()
-  expect(renderer.invocations).toEqual([])
+  expect(renderer.invocations).toStrictEqual([])
   expect(dialog.invocations).toHaveLength(1)
 })
 
@@ -62,7 +62,7 @@ test('disabling update progress does not interrupt the download', async () => {
   using dialog = DialogWorker.registerMockRpc({
     'ConfirmPrompt.prompt': (_message: string, options: { readonly confirmMessage: string }) => options.confirmMessage === 'Install Update',
   })
-  await expect(installMacUpdate('0.115.15', downloadMacUpdate)).resolves.toEqual({ error: undefined, updated: false })
+  await expect(installMacUpdate('0.115.15', downloadMacUpdate)).resolves.toStrictEqual({ error: undefined, updated: false })
   expect(downloadMacUpdate).toHaveBeenCalled()
   expect(dialog.invocations).toHaveLength(2)
   expect(renderer.invocations.some(([command]) => command === 'Layout.setUpdateProgress')).toBe(false)
@@ -83,7 +83,7 @@ test('reports the measured download fraction and removes the item when downloadi
   await expect(installMacUpdate('0.115.15', downloadMacUpdate)).rejects.toThrow('download failed')
   expect(dialog.invocations).toHaveLength(1)
   expect(renderer.invocations).toContainEqual(['Layout.setUpdateProgress', 0.9])
-  expect(renderer.invocations.at(-1)).toEqual(['Layout.setUpdateProgress', null])
+  expect(renderer.invocations.at(-1)).toStrictEqual(['Layout.setUpdateProgress', null])
 })
 
 test('a failed native install does not offer restart', async () => {
@@ -115,7 +115,7 @@ test('Later keeps the staged update without restarting', async () => {
   using dialog = DialogWorker.registerMockRpc({
     'ConfirmPrompt.prompt': (_message: string, options: { readonly confirmMessage: string }) => options.confirmMessage === 'Install Update',
   })
-  await expect(installMacUpdate('0.115.15', downloadMacUpdate)).resolves.toEqual({ error: undefined, updated: false })
+  await expect(installMacUpdate('0.115.15', downloadMacUpdate)).resolves.toStrictEqual({ error: undefined, updated: false })
   expect(dialog.invocations).toHaveLength(2)
   expect(renderer.invocations.some(([command]) => command === 'AutoUpdater.restartMacUpdate')).toBe(false)
 })

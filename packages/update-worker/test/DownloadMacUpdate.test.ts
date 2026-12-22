@@ -43,7 +43,7 @@ test('reports received bytes against the trusted release asset size', async () =
   await downloadMacUpdate('0.115.15', 'arm64', (receivedBytes, totalBytes) => {
     progress.push([receivedBytes, totalBytes])
   })
-  expect(progress).toEqual([
+  expect(progress).toStrictEqual([
     [0, bytes.byteLength],
     [bytes.byteLength, bytes.byteLength],
   ])
@@ -53,7 +53,7 @@ test('rejects checksum mismatch before writing or installing', async () => {
   mockFetch(`sha256:${'0'.repeat(64)}`)
   using rpc = RendererWorker.registerMockRpc({})
   await expect(downloadMacUpdate('0.115.15', 'arm64')).rejects.toThrow('checksum')
-  expect(rpc.invocations).toEqual([])
+  expect(rpc.invocations).toStrictEqual([])
 })
 
 test('reports missing architecture assets instead of downloading another architecture', async () => {
