@@ -10,5 +10,5 @@ test('confirms through dialog worker', async () => {
 
   await expect(confirmPrompt('Install the update?')).resolves.toBe(true)
 
-  expect(mockRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'Install the update?', { platform: PlatformType.Electron }]])
+  expect(mockRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', 'Install the update?', { platform: PlatformType.Electron }]])
 })

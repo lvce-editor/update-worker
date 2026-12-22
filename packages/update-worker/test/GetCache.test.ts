@@ -38,7 +38,7 @@ test('cache worker stores and restores binary update responses in the configured
 
   expect(cached).toBeInstanceOf(Response)
   const cachedForDisk = cached!.clone()
-  expect([...new Uint8Array(await cached!.arrayBuffer())]).toEqual([...bytes])
+  expect([...new Uint8Array(await cached!.arrayBuffer())]).toStrictEqual([...bytes])
   expect(cached!.headers.get('x-update')).toBe('candidate')
   using renderer = RendererWorker.registerMockRpc({
     'FileSystem.mkdir': () => undefined,
@@ -47,8 +47,8 @@ test('cache worker stores and restores binary update responses in the configured
   await downloadToDisk('/updates/update.bin', cachedForDisk)
   expect(renderer.invocations[1][0]).toBe('FileSystem.writeBlob')
   expect(renderer.invocations[1][1]).toBe('/updates/update.bin')
-  expect([...new Uint8Array(await (renderer.invocations[1][2] as Blob).arrayBuffer())]).toEqual([...bytes])
-  expect(invocations.map(([command, ...args]) => [command, ...args.slice(0, -1)])).toEqual([
+  expect([...new Uint8Array(await (renderer.invocations[1][2] as Blob).arrayBuffer())]).toStrictEqual([...bytes])
+  expect(invocations.map(([command, ...args]) => [command, ...args.slice(0, -1)])).toStrictEqual([
     [
       'Cache.setCacheStorageItem',
       'https://example.com/update.bin',
@@ -59,7 +59,7 @@ test('cache worker stores and restores binary update responses in the configured
     ],
     ['Cache.getCacheStorageItem', 'https://example.com/update.bin', 'update-cache-test', 'update-bucket-test'],
   ])
-  expect(invocations[0][6]).toEqual({
+  expect(invocations[0][6]).toStrictEqual({
     expires: expect.any(Number),
     quota: 1000 * 1024 * 1024,
   })
